@@ -1,0 +1,23 @@
+# ModelScope-Agent（ms-agent 1.x）任务配置
+# 运行时 agents/core.py 会用 .env 中的值覆盖 llm 与提示词配置。
+llm:
+  service: dashscope
+  model: qwen-max
+  dashscope_api_key: <DASHSCOPE_API_KEY>
+  dashscope_base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+
+generation_config:
+  temperature: 0.2
+  top_p: 0.8
+  stream: false
+
+prompt:
+  system: |
+    你是「劳法智答」企业劳动法合规问答助手。请先检索知识库，再依据条文回答；
+    检索不到时明确说明，不得编造。
+
+max_chat_round: 6
+
+output_dir: .runtime/ms_agent
+
+tools: {}

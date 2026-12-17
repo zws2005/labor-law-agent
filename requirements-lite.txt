@@ -1,0 +1,11 @@
+# 轻量运行依赖：只走 openai_compat 后端，不需要 ms-agent。
+# 适合换电脑演示、网络较慢或不想安装 ms-agent 及其依赖的场景。
+# 安装后请在 .env 中设置 AGENT_BACKEND=openai_compat。
+
+# 与完整依赖共用实测版本，避免 OpenAI SDK 行为漂移。
+openai==3.10.0
+httpx2==2.12.0
+dashscope>=1.20.0,<2.0.0
+streamlit>=1.28.0,<2.0.0
+python-dotenv>=1.0.0,<2.0.0
+pytest>=7.4.0,<10.0.0

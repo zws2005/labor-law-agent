@@ -1,0 +1,25 @@
+# 不限制 Python 版本，Python 3 即可。本项目在 Python 3.11.16 与 3.13.2 上验证。
+# 如果换电脑后安装失败，可优先尝试 Python 3.11。
+# 实测版本：ms-agent 1.7.0 / openai 3.10.0 / httpx2 2.12.0 /
+#           dashscope 1.27.x / streamlit 1.68.x / python-dotenv 1.2.x / pytest 9.x
+# 注意：1.6.0 缺少未声明的 loguru 依赖，且会在 pytest / 嵌入式宿主中因解析
+#       sys.argv 报错，因此固定为已完整回归的 1.7.0；同时锁定
+#       openai 3.10.0 + httpx2 2.12.0 的实测组合。
+
+# === ModelScope-Agent 框架 ===
+# 代码覆盖了 1.7.0 的 prepare_tools / ToolManager 接口，锁定实测版本避免升级破坏。
+ms-agent==1.7.0
+
+# === 模型调用（DashScope OpenAI 兼容端点）===
+openai==3.10.0
+httpx2==2.12.0
+dashscope>=1.20.0,<2.0.0
+
+# === 前端 ===
+streamlit>=1.28.0,<2.0.0
+
+# === 配置 ===
+python-dotenv>=1.0.0,<2.0.0
+
+# === 测试 ===
+pytest>=7.4.0,<10.0.0
