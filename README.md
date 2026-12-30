@@ -156,7 +156,7 @@ python scripts/build_portable_zip.py
 ```bash
 # 1. 克隆仓库
 git clone https://github.com/zws2005/labor-law-agent.git
-cd labor_law_agent
+cd labor-law-agent
 
 # 2. 创建虚拟环境
 python -m venv .venv
